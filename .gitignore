@@ -1,0 +1,34 @@
+# 构建产物
+*.apk
+*.dex
+*.class
+*.oat
+*.odex
+*.vdex
+*.art
+*.idsig
+build/
+out/
+
+# 签名材料（绝不再分发）
+*.jks
+*.p12
+*.keystore
+*pass*.txt
+
+# 反编译/第三方
+*_jadx/
+*jadx/
+vector_inspect/
+aiofix_jadx/
+
+# 系统镜像
+*.img
+*.bin
+*.tar
+*.7z
+
+# 临时
+*.tmp
+*.bak
+.DS_Store

@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="com.tb710.fixall"
+    android:versionCode="1"
+    android:versionName="1.0-merged">
+
+    <uses-sdk
+        android:minSdkVersion="26"
+        android:targetSdkVersion="34" />
+
+    <!-- 与作者原版一致：FaceEngineService 靠 createPackageContext("com.tbsmart.levision")
+         反射取虹软引擎 ArcFaceIdEngine；targetSdk>=30 时没有 <queries> 会看不见对方包 -->
+    <queries>
+        <package android:name="com.tbsmart.levision" />
+    </queries>
+
+    <!-- 模块名（框架列表显示）：跨厂商 ROM 移植修复集
+         多个独立修复模块的 hook 已合并进本模块。
+         面部相关模块整体合并进本模块 ⇒ 最终只剩 1 个 LSP 模块 APK。
+           相关类按 dex 级重命名迁入本包（Hook / FaceHalBridge /
+           FaceEngineService / FaceProtocol / FaceUnlockHook 等内部类），方法体未改动，
+           引擎服务现属于本模块（见下面 <service>）。 -->
+    <application
+        android:label="跨厂商 ROM 移植修复集"
+        android:hasCode="true">
+
+        <!-- 原 com.tb710.face 的 :face 引擎进程（FaceHalBridge / FaceUnlockHook 都 bind 这个服务） -->
+        <service
+            android:name="com.tb710.fixall.FaceEngineService"
+            android:exported="true"
+            android:directBootAware="true"
+            android:process=":face" />
+
+        <meta-data
+            android:name="xposedmodule"
+            android:value="true" />
+        <meta-data
+            android:name="xposeddescription"
+            android:value="Cross-vendor ROM port fixes | GPL-3.0" />
+        <meta-data
+            android:name="xposedminversion"
+            android:value="93" />
+    </application>
+
+</manifest>
