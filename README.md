@@ -1,10 +1,11 @@
-# Android 跨厂商 ROM 移植修复集（自研部分）
+# OriginOS 6 → 联想小新 Pad Pro GT（TB710FU）移植修复集（自研部分）
 
-> 一次"把厂商 A 的 system 层移植到厂商 B 的 Android 设备底座"实践中的**自研修复代码**整合。
+> 一次把 **vivo OriginOS 6**（system/system_ext/product，供体 X Fold3 Pro / vivo Pad3）移植到 **联想小新 Pad Pro GT（TB710FU / Topaz，骁龙 8 Gen 3 六核版）** 的实践中，我们自己编写/修改的**自研修复代码**与排障结论整合。
+> 底层是联想原厂 ZUXOS 1.5.x（vendor/内核/固件），上层是 vivo OriginOS 6；二者用 Treble 拼接，逐项补兼容。
 > 只收录我们自己编写/修改的源码、脚本、配置与分析文档；**不含任何第三方 APK、反编译产物与系统镜像**。
 
 - 许可证：**GPL-3.0**（见 [LICENSE](LICENSE)）
-- 场景：厂商 system/product 与另一厂商 vendor/kernel 拼接的 Treble 移植；Android 14/16/17
+- 场景：vivo OriginOS 6（Android 16）上层 + 联想 ZUXOS 1.5.x vendor/kernel 底座的 Treble 移植；部分经验也适用于后续 Android 17 底座
 - 技术栈：Xposed（LSPosed / Vector 框架）、KernelSU / Magisk 模块、erofs/fstab/AVB、SELinux
 
 ---
